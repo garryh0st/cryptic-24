@@ -39,8 +39,6 @@ export async function PATCH(req: Request) {
 
       return NextResponse.json(update);
     }
-
-    return null;
   } catch (error) {
     return new NextResponse("Internal Error", { status: 500 });
   }
