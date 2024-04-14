@@ -1,20 +1,18 @@
 import { currentProfile } from "@/lib/currentProfile";
 import { db } from "@/lib/db";
 import { initialProfile } from "@/lib/initial-user";
+import { redirectToSignIn } from "@clerk/nextjs";
+import { redirect } from "next/navigation";
 import React from "react";
 
 const Page = async () => {
   const user = await initialProfile();
 
-  const profile = await currentProfile();
+  if (!user) {
+    return redirectToSignIn();
+  }
 
-  const level = await db.level.findUnique({
-    where: {
-      id: profile.levelId,
-    },
-  });
-
-  return <div>{level?.question}</div>;
+  return redirect(`/u/${user?.id}`)
 };
 
 export default Page;
