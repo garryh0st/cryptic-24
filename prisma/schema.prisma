@@ -21,16 +21,17 @@ model Profile{
   email String @db.Text 
   imageUrl String @db.Text
 
-  level Level[]
+  levelId Int
+  level Level @relation(fields: [levelId], references: [id], onDelete: Cascade)
+
+  @@index([levelId])
+
 }
 
 model Level {
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) 
   question String
   answer String
 
-  userId String
-  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
+  user Profile[]
 }

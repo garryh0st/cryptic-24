@@ -5,7 +5,7 @@ export const initialProfile = async () => {
   const user = await currentUser();
 
   if (!user) {
-    return redirectToSignIn();
+    return null;
   }
 
   const profile = await db.profile.findFirst({
@@ -24,6 +24,7 @@ export const initialProfile = async () => {
       name: `${user.firstName} ${user.lastName}`,
       imageUrl: `${user.imageUrl}`,
       email: user.emailAddresses[0].emailAddress,
+      levelId: 1,
     },
   });
 

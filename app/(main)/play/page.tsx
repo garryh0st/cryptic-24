@@ -1,18 +1,20 @@
+import { currentProfile } from "@/lib/currentProfile";
 import { db } from "@/lib/db";
 import { initialProfile } from "@/lib/initial-user";
 import React from "react";
 
 const Page = async () => {
-
   const user = await initialProfile();
 
-  const level = await db.level.findFirst({
+  const profile = await currentProfile();
+
+  const level = await db.level.findUnique({
     where: {
-      userId : user.id
-    }
-  })
-  
-  return <div>{level?.userId}</div>;
+      id: profile.levelId,
+    },
+  });
+
+  return <div>{level?.question}</div>;
 };
 
 export default Page;
