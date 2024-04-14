@@ -29,7 +29,7 @@ export async function PATCH(req: Request) {
     if (currentLevel?.answer === answer) {
       const update = await db.profile.update({
         where: {
-          id : profile.id,
+          id: profile.id,
           userId,
         },
         data: {
@@ -39,6 +39,10 @@ export async function PATCH(req: Request) {
 
       return NextResponse.json(update);
     }
+
+    return NextResponse.json({
+      message: "Wrong answer",
+    });
   } catch (error) {
     return new NextResponse("Internal Error", { status: 500 });
   }
